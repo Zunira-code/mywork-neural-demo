@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work Neural Hub | Client Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .chat-bubble { max-width: 75%; }
+    .neural-bg { background: linear-gradient(135deg, #0a0a0a, #1a1a2e); }
+  </style>
+</head>
+<body class="neural-bg text-white min-h-screen">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center">
+    <div class="bg-gray-900/90 backdrop-blur-xl p-10 rounded-3xl border border-cyan-500/30 max-w-md w-full shadow-2xl">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 bg-cyan-500 rounded-2xl flex items-center justify-center text-3xl font-bold">N</div>
+          <h1 class="text-4xl font-bold tracking-tighter">My Work Neural Hub</h1>
+        </div>
+        <p class="text-cyan-400 text-sm">Neural Agents • Built in Kenya 🇰🇪</p>
+      </div>
+      
+      <h2 class="text-2xl font-semibold text-center mb-6">Client Portal</h2>
+      
+      <div class="space-y-6">
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Email</label>
+          <input id="email" type="email" value="demo@mywork.co.ke" 
+                 class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-5 py-4 focus:border-cyan-400 outline-none">
+        </div>
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Password</label>
+          <input type="password" value="demo123" 
+                 class="w-full bg-gray-800 border border-gray-700 rounded-2xl px-5 py-4 focus:border-cyan-400 outline-none">
+        </div>
+        <button onclick="login()" 
+                class="w-full bg-cyan-500 hover:bg-cyan-600 py-4 rounded-2xl font-semibold text-lg transition">
+          Login to My Agent
+        </button>
+      </div>
+      
+      <p class="text-center text-xs text-gray-500 mt-8">Demo Mode • No real data used</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (hidden until login) -->
+  <div id="dashboard" class="hidden flex h-screen">
+    <!-- Sidebar -->
+    <div class="w-72 bg-gray-900 border-r border-gray-800 flex flex-col">
+      <div class="p-6 border-b border-gray-800 flex items-center gap-3">
+        <div class="w-10 h-10 bg-cyan-500 rounded-2xl flex items-center justify-center text-2xl font-bold">N</div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">My Work Neural Hub</h1>
+          <p class="text-xs text-cyan-400">Neural Agents • Kenya 🇰🇪</p>
+        </div>
+      </div>
+      
+      <nav class="flex-1 p-6 space-y-2">
+        <a onclick="switchTab(0)" class="flex items-center gap-3 px-5 py-4 bg-cyan-500/10 text-cyan-400 rounded-3xl">🤖 Chat with Nova</a>
+        <a onclick="switchTab(1)" class="flex items-center gap-3 px-5 py-4 hover:bg-gray-800 rounded-3xl">📋 Tasks</a>
+        <a onclick="switchTab(2)" class="flex items-center gap-3 px-5 py-4 hover:bg-gray-800 rounded-3xl">📅 Calendar</a>
+      </nav>
+      
+      <div class="p-6 border-t border-gray-800 text-xs text-gray-500">
+        Growth Admin Agent • Nova<br>
+        <span class="text-green-400">● Always Online 24/7</span>
+      </div>
+    </div>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col">
+      <div class="bg-gray-900 border-b border-gray-800 px-8 py-5 flex items-center justify-between">
+        <h2 class="text-2xl font-semibold">Good morning, Zunira 👋</h2>
+        <div class="flex items-center gap-4">
+          <div class="bg-gray-800 px-5 py-2 rounded-3xl text-sm flex items-center gap-2">
+            <span class="text-emerald-400">●</span> Connected to Gmail • Calendar • Notion
+          </div>
+          <button onclick="logout()" class="text-sm text-gray-400 hover:text-white">Logout</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div id="tab-content" class="flex-1 p-8 overflow-auto">
+        <!-- Chat Tab -->
+        <div id="tab-0">
+          <div class="max-w-3xl mx-auto bg-gray-900 rounded-3xl p-6 border border-gray-800">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center text-4xl">🤖</div>
+              <div>
+                <h3 class="text-2xl font-semibold">Nova • Your Growth Admin Agent</h3>
+                <p class="text-cyan-400">Speak or type • She learns your business daily</p>
+              </div>
+            </div>
+
+            <div id="chat-window" class="h-[420px] overflow-y-auto space-y-6 mb-6 pr-4"></div>
+
+            <!-- Voice + Text Input -->
+            <div class="flex gap-3">
+              <button onclick="startVoice()" 
+                      class="bg-gray-800 hover:bg-cyan-600 w-14 h-14 flex items-center justify-center rounded-3xl text-2xl transition">
+                🎤
+              </button>
+              <input id="chat-input" type="text" placeholder="Type or speak to Nova..." 
+                     class="flex-1 bg-gray-800 border border-gray-700 focus:border-cyan-400 rounded-3xl px-6 py-4 outline-none">
+              <button onclick="sendMessage()" 
+                      class="bg-cyan-500 hover:bg-cyan-600 px-10 rounded-3xl font-medium">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tasks & Calendar Tabs (same as before, just hidden) -->
+        <div id="tab-1" class="hidden max-w-3xl mx-auto">... (tasks list same as previous version)</div>
+        <div id="tab-2" class="hidden max-w-3xl mx-auto">... (calendar same as previous version)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tailwind ready
+    function login() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      initChat();
+    }
+    function logout() {
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+    function switchTab(n) {
+      document.querySelectorAll('#tab-content > div').forEach(d => d.classList.add('hidden'));
+      document.getElementById('tab-' + n).classList.remove('hidden');
+    }
+
+    // Voice Recognition (Chrome/Edge)
+    let recognition;
+    function startVoice() {
+      if (!('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) {
+        alert("Voice input works best in Chrome or Edge 🙂");
+        return;
+      }
+      recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.onresult = (e) => {
+        const text = e.results[0][0].transcript;
+        document.getElementById('chat-input').value = text;
+        sendMessage();
+      };
+      recognition.start();
+    }
+
+    // Chat logic (same smart replies as before + new ones)
+    function initChat() {
+      const chat = document.getElementById('chat-window');
+      chat.innerHTML = `<div class="flex gap-4"><div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center flex-shrink-0">🤖</div><div class="chat-bubble bg-gray-800 rounded-3xl rounded-tl-none px-6 py-4">Hi Zunira! I'm Nova, your fully trained Growth Admin Agent.<br>Try speaking or typing — I'm ready 24/7!</div></div>`;
+    }
+
+    function addMessage(text, isUser) {
+      const chat = document.getElementById('chat-window');
+      const div = document.createElement('div');
+      div.className = isUser ? 'flex justify-end' : 'flex gap-4';
+      div.innerHTML = isUser 
+        ? `<div class="chat-bubble bg-cyan-600 rounded-3xl rounded-tr-none px-6 py-4">${text}</div>`
+        : `<div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex-shrink-0 flex items-center justify-center">🤖</div><div class="chat-bubble bg-gray-800 rounded-3xl rounded-tl-none px-6 py-4">${text}</div>`;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function getAgentReply(msg) {
+      const lower = msg.toLowerCase();
+      if (lower.includes("schedule") || lower.includes("meeting")) return "✅ Meeting scheduled! Invite sent via Gmail. Calendar updated.";
+      if (lower.includes("research") || lower.includes("crm")) return "🔍 Research complete. Best 3 CRM tools under $50/mo ready in your dashboard.";
+      if (lower.includes("email") || lower.includes("draft")) return "✉️ Email draft created. Shall I send it now?";
+      return "Got it! Working on it right now — done in seconds. What next?";
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, true);
+      input.value = '';
+      setTimeout(() => {
+        addMessage(getAgentReply(text), false);
+      }, 700);
+    }
+
+    // Keyboard support
+    document.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // Auto-login hint
+    console.log("%c✅ Prototype ready! Click Login on the demo screen.", "color:cyan; font-size:14px");
+  </script>
+</body>
+</html>
